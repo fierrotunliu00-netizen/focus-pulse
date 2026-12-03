@@ -1,0 +1,83 @@
+{
+  "name": "focus-pulse",
+  "displayName": "FocusPulse — Coding Time & Focus Tracker",
+  "description": "Lightweight VS Code extension that tracks active coding time per project and language, pairs with a built-in Focus Timer, and visualizes daily productivity streaks.",
+  "version": "0.1.0",
+  "publisher": "focuspulse-dev",
+  "license": "MIT",
+  "keywords": [
+    "time tracking",
+    "productivity",
+    "pomodoro",
+    "focus",
+    "analytics"
+  ],
+  "engines": {
+    "vscode": "^1.85.0",
+    "node": ">=20.0.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "focusPulse.openDashboard",
+        "title": "FocusPulse: Open Focus Dashboard"
+      },
+      {
+        "command": "focusPulse.toggleFocusSession",
+        "title": "FocusPulse: Start / Pause Focus Session"
+      },
+      {
+        "command": "focusPulse.resetFocusSession",
+        "title": "FocusPulse: Reset Focus Session"
+      },
+      {
+        "command": "focusPulse.exportStats",
+        "title": "FocusPulse: Export Stats as JSON"
+      }
+    ],
+    "configuration": {
+      "title": "FocusPulse",
+      "properties": {
+        "focusPulse.idleTimeoutSeconds": {
+          "type": "number",
+          "default": 120,
+          "minimum": 15,
+          "maximum": 900,
+          "description": "Seconds of inactivity before active coding tracking pauses."
+        },
+        "focusPulse.focusDurationMinutes": {
+          "type": "number",
+          "default": 25,
+          "minimum": 1,
+          "maximum": 180,
+          "description": "Default duration (in minutes) for a FocusPulse Pomodoro session."
+        },
+        "focusPulse.dailyGoalMinutes": {
+          "type": "number",
+          "default": 120,
+          "minimum": 10,
+          "maximum": 720,
+          "description": "Daily coding time target (in minutes) used for progress and streaks."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "typecheck": "tsc --noEmit",
+    "test": "tsc -p ./ && node --test out/test/*.test.js"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "@types/vscode": "^1.85.0",
+    "typescript": "^5.6.0"
+  }
+}
